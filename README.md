@@ -1,54 +1,27 @@
+# Model-Access-Gateway
 
-# P1 Model Access Gateway
+Model-Access-Gateway is a Java 21 policy and rate-limiting gateway that sits in front of a local model service (**fLLM**) to regulate incoming traffic and protect downstream capacity. Acting as an HTTP/1.1 server to callers and a protocol client to backend services, it frames raw TCP byte streams into complete HTTP/1.1 requests, queries an **RFC 868** time server to establish a shared 60-second window, queries **WHOIS** for caller tier limits (`3` attempts for `DEFAULT`/unknown callers; `10` for `REGISTERED` callers) and **Redis** (`RESP2` atomic `INCR`) concurrently for attempt counts, and enforces fail-closed admission (`attemptNumber <= limit(tier)`)—forwarding allowed requests to **fLLM** or returning `HTTP 429 Too Many Requests`.
 
-This directory contains the starting environment for the P1 model access
-gateway. The gateway accepts plain-text HTTP requests, meters each caller with
-the provided Time, WHOIS, and Redis services, and forwards approved requests to
-the provided local fLLM.
+## What I Built vs. Provided Scaffold
+* **What I Built:** I implemented inbound/outbound HTTP/1.1 request and response framing and gateway admission/error handling in `Gateway.java`, along with the protocol client implementations in `TimeClient.java`, `WhoisClient.java`, and `RedisClient.java` and socket/resource cleanup on error paths.
+* **Provided Scaffold:** The starter listener/executor setup, local mock services under `services/` (RFC 868 Time, WHOIS, Redis RESP2, and `services/fllm/eliza-provider.jar`), `start.sh`, and `PROMPT.md` were provided as part of the coursework scaffold.
 
-## Requirements
+## Build & Run
+Requires Java 21 or newer and Bash.
 
-- Java 21 or newer
-- Bash for the convenience launcher
-
-## Contents
-
-- `Gateway.java` - the gateway source file
-- `PROMPT.md` - project requirements and implementation guide
-- `services/time/` - RFC 868 Time service
-- `services/whois/` - WHOIS account registry and records
-- `services/redis-resp/` - Redis-compatible RESP2 service
-- `services/fllm/eliza-provider.jar` - packaged local fLLM provider
-- `start.sh` - starts and stops all four provided services
-
-The fLLM provider is supplied only as a runnable JAR. Its implementation source
-is not part of the distribution.
-
-## Running Locally
-
-Start the provided services:
-
-```bash
+Start the provided local backend services (press `Ctrl-C` to stop them):
 ./start.sh
-```
 
-Leave that terminal running. In another terminal, run the gateway:
+In another terminal, compile and run the gateway (`http://127.0.0.1:8080/chat`):
+javac -Xlint:all -Werror -d out Gateway.java TimeClient.java WhoisClient.java RedisClient.java
+java -cp out Gateway
 
-```bash
-java Gateway.java
-```
-
-The gateway listens at `http://127.0.0.1:8080/chat`. For example:
-
-```bash
+Send a test request:
 curl -i \
   -X POST \
   -H "X-User-ID: alice" \
   -H "Content-Type: text/plain" \
   --data "How are you today?" \
   http://127.0.0.1:8080/chat
-```
-
-Press `Ctrl-C` in the service terminal to stop every provided service.
 
 
