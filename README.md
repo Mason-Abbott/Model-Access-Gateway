@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # P1 Model Access Gateway
 
 This directory contains the starting environment for the P1 model access
@@ -59,3 +60,6 @@ launching `Gateway.java`.
 
 The gateway defaults to the local fLLM, model `local-eliza`, and a two-second
 fLLM request timeout. Run `java Gateway.java --help` to see its options.
+=======
+# Model-Access-Gateway
+>>>>>>> 34bc4e9e6371f7d6552845a5e6fbf3a71eae814d
