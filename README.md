@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 # P1 Model Access Gateway
 
 This directory contains the starting environment for the P1 model access
