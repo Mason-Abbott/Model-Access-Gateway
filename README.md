@@ -51,15 +51,4 @@ curl -i \
 
 Press `Ctrl-C` in the service terminal to stop every provided service.
 
-## Local Configuration
 
-The launcher recognizes `WHOIS_PORT`, `REDIS_PORT`, `TIME_PORT`, and
-`FLLM_PORT`. Their non-standard defaults are 21043, 21379, 21037, and 21904
-respectively. If you override them, use the same environment values when
-launching `Gateway.java`.
-
-The gateway defaults to the local fLLM, model `local-eliza`, and a two-second
-fLLM request timeout. Run `java Gateway.java --help` to see its options.
-=======
-# Model-Access-Gateway
->>>>>>> 34bc4e9e6371f7d6552845a5e6fbf3a71eae814d
