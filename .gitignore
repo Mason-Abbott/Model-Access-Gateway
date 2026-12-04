@@ -1,0 +1,17 @@
+*.class
+*.jar
+*.tar
+*.tar.gz
+target/
+build/
+out/
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+.DS_Store
+Thumbs.db
+*~
+*.swp
